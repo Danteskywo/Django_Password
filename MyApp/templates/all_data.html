@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Все страницы!</h1>
+    {% for profile in profiles %}
+    <h2>Пользователь:{{profile.user.username}}</h2>
+    <p>Телефон:{{profile.phone}}</p>
+    {% if profile.passport %}
+    <p>Паспорт:{{profile.passport_number}}</p>
+    {% endif %}
+
+
+    {% if profile.driverlicense %}
+    <p>Водительское удостоверение: {{profile.driverlicense.license_number}}</p>
+    {% endif %}
+    {% endfor %}
+    <a href="/">Создать нового пользователя:</a>
+</body>
+</html>
